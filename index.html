@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>CCSR | Cybercrime Crime Scene Reconstructor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CC</div>
+      <div><strong>CCSR</strong><small>FORENSIC RECONSTRUCTOR</small></div>
+    </div>
+    <div class="case-pill"><span class="live-dot"></span> DEMO CASE ACTIVE</div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-item" data-view="timeline"><span>◷</span> Event timeline</button>
+      <button class="nav-item" data-view="network"><span>⌘</span> Network scene</button>
+      <button class="nav-item" data-view="evidence"><span>▤</span> Evidence locker</button>
+      <button class="nav-item" data-view="analysis"><span>⌁</span> Investigation</button>
+      <button class="nav-item" data-view="reports"><span>▧</span> Reports</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-label">CASE IDENTIFIER</div>
+      <strong id="sideCaseId">CCSR-2026-001</strong>
+      <div class="side-note">Local demo workspace<br>Evidence stays in this browser.</div>
+      <button class="btn btn-outline full" id="resetBtn">↻ Reset demo case</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">DIGITAL FORENSICS WORKSPACE</div><h1 id="pageTitle">Investigation overview</h1></div>
+      <div class="top-actions">
+        <span class="status-chip"><i></i> Offline analysis mode</span>
+        <button class="btn btn-primary" id="quickReport">＋ Generate report</button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-row">
+        <div><div class="eyebrow">ACTIVE INVESTIGATION</div><h2 id="caseName">Suspicious activity on CORP-WKS-07</h2><p class="muted">A simulated endpoint incident assembled from system, authentication and network events.</p></div>
+        <div class="case-meta"><span>CASE STATUS</span><strong class="text-amber">● Under investigation</strong><span>LAST UPDATED · <b id="lastUpdated">Just now</b></span></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Evidence items</span><b class="stat-icon purple">▤</b></div><strong id="statEvidence">12</strong><small>Collected artefacts</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Timeline events</span><b class="stat-icon blue">◷</b></div><strong id="statEvents">18</strong><small>Normalized observations</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Entities involved</span><b class="stat-icon cyan">⌘</b></div><strong id="statEntities">6</strong><small>Hosts, users and addresses</small></article>
+        <article class="stat-card"><div class="stat-top"><span>High-priority findings</span><b class="stat-icon orange">⚑</b></div><strong id="statFindings">4</strong><small>Require analyst review</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel span-2">
+          <div class="panel-head"><div><h3>Incident activity</h3><p>Events grouped by investigation phase</p></div><span class="tag">SIMULATED DATA</span></div>
+          <div class="phase-track">
+            <div class="phase"><span class="phase-dot red"></span><div><b>Initial access</b><small>Unusual sign-in observed</small></div><time>09:12</time></div>
+            <div class="phase"><span class="phase-dot orange"></span><div><b>Execution</b><small>Untrusted process started</small></div><time>09:18</time></div>
+            <div class="phase"><span class="phase-dot yellow"></span><div><b>Discovery</b><small>System and file enumeration</small></div><time>09:24</time></div>
+            <div class="phase"><span class="phase-dot blue"></span><div><b>Collection</b><small>Archive creation detected</small></div><time>09:31</time></div>
+            <div class="phase"><span class="phase-dot green"></span><div><b>Containment</b><small>Endpoint isolated by analyst</small></div><time>09:46</time></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Risk assessment</h3><p>Rule-based triage score</p></div></div>
+          <div class="risk-wrap"><div class="risk-ring"><div><strong id="riskScore">82</strong><small>/ 100</small></div></div><div><b class="text-red">High priority</b><p class="muted tiny">A triage indicator, not proof of compromise.</p></div></div>
+          <div class="risk-bar"><span style="width:82%"></span></div>
+          <div class="risk-legend"><span>Low</span><span>Moderate</span><span>High</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Recent findings</h3><p>Items requiring validation</p></div><button class="text-btn" data-go="analysis">View all →</button></div>
+          <div class="finding-list" id="recentFindings"></div>
+        </article>
+        <article class="panel span-2">
+          <div class="panel-head"><div><h3>Reconstructed scene</h3><p>Relationships inferred from supplied event records</p></div><button class="text-btn" data-go="network">Open scene →</button></div>
+          <div class="scene-preview" id="miniScene"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-timeline">
+      <div class="section-intro"><div><h2>Event timeline</h2><p>Chronological view of normalized forensic observations.</p></div><div class="toolbar"><select id="timelineFilter"><option value="all">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><button class="btn btn-outline" id="exportCsv">↓ Export CSV</button></div></div>
+      <div class="panel">
+        <div class="timeline-summary"><span><b id="timelineCount">18</b> events</span><span class="muted">Sorted oldest → newest</span></div>
+        <div id="timelineList" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-network">
+      <div class="section-intro"><div><h2>Network scene map</h2><p>Visual relationship map built from event source and destination fields.</p></div><span class="tag">RELATIONSHIPS ARE INFERRED</span></div>
+      <div class="panel">
+        <div class="network-legend"><span><i class="legend-dot host"></i> Endpoint</span><span><i class="legend-dot user"></i> User</span><span><i class="legend-dot external"></i> External address</span><span><i class="legend-line"></i> Observed relationship</span></div>
+        <div class="network-canvas" id="networkCanvas"><svg id="networkSvg" viewBox="0 0 900 460" role="img" aria-label="Network relationship diagram"></svg></div>
+        <p class="muted tiny">A connecting line means the imported records mention a relationship. It does not independently prove communication or attribution.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-evidence">
+      <div class="section-intro"><div><h2>Evidence locker</h2><p>Register artefacts, calculate hashes and preserve an audit trail.</p></div><button class="btn btn-primary" id="addEvidenceBtn">＋ Add evidence</button></div>
+      <div class="notice"><b>Evidence handling:</b> Work from forensic copies where possible. This browser tool records metadata and hashes; it does not certify legal admissibility or replace a formal chain-of-custody process.</div>
+      <div class="panel">
+        <div class="toolbar evidence-toolbar"><input id="evidenceSearch" placeholder="Search evidence name, type or source…"><label class="btn btn-outline upload-label">↑ Import evidence file<input type="file" id="evidenceFile" multiple></label></div>
+        <div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Artefact</th><th>Type</th><th>Source</th><th>SHA-256</th><th>Priority</th></tr></thead><tbody id="evidenceRows"></tbody></table></div>
+      </div>
+      <div class="panel custody-panel"><div class="panel-head"><div><h3>Chain-of-custody log</h3><p>Local audit entries for this browser session</p></div></div><div id="custodyLog" class="custody-log"></div></div>
+    </section>
+
+    <section class="view" id="view-analysis">
+      <div class="section-intro"><div><h2>Investigation engine</h2><p>Rule-based hypotheses connect observations into possible incident sequences.</p></div><button class="btn btn-primary" id="runAnalysis">↻ Re-run analysis</button></div>
+      <div class="notice"><b>Analyst responsibility:</b> Hypotheses are leads, not conclusions. Validate every claim against original artefacts, timestamps, time zones and independent sources.</div>
+      <div class="analysis-grid">
+        <div class="panel"><div class="panel-head"><div><h3>Possible attack sequence</h3><p>Ordered interpretation of the available evidence</p></div></div><div id="attackSequence" class="sequence"></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Findings and confidence</h3><p>Confidence describes rule match strength only</p></div></div><div id="analysisFindings" class="finding-list"></div></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Recommended investigative actions</h3><p>Defensive next steps for an analyst</p></div></div><div id="recommendations" class="recommendations"></div></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <div class="section-intro"><div><h2>Investigation reports</h2><p>Export a portable summary of the current case and its evidence.</p></div></div>
+      <div class="report-layout">
+        <div class="panel report-preview"><div class="report-brand">CCSR <span>FORENSIC REPORT</span></div><h2 id="reportCaseName">Suspicious activity on CORP-WKS-07</h2><p class="muted">Digital incident reconstruction · Draft report</p><hr><div class="report-kpis"><div><small>EVENTS</small><b id="reportEvents">18</b></div><div><small>EVIDENCE</small><b id="reportEvidence">12</b></div><div><small>RISK SCORE</small><b>82/100</b></div></div><h3>Executive summary</h3><p id="reportSummary">The supplied demo records show an unusual sign-in followed by suspicious process execution, discovery activity and archive creation. The sequence warrants further investigation.</p><h3>Scope and limitations</h3><p>This report is generated from records loaded into CCSR. It is an investigative aid, not a definitive attribution, legal opinion or proof that an event occurred exactly as reconstructed.</p><h3>Evidence integrity</h3><p>Evidence hashes and source metadata are included in the exported JSON and CSV files. Verify hashes against independently preserved originals.</p></div>
+        <div class="panel export-panel"><h3>Export case materials</h3><p class="muted">Choose a format to save a local copy.</p><button class="btn btn-primary full" id="downloadReport">↓ Download HTML report</button><button class="btn btn-outline full" id="downloadJson">↓ Export case JSON</button><button class="btn btn-outline full" id="downloadEvidenceCsv">↓ Export evidence CSV</button><div class="export-note">Exports are generated in your browser. No case data is uploaded to a server.</div></div>
+      </div>
+    </section>
+    <footer>CCSR · Educational digital forensics prototype <span>All timestamps are interpreted as provided by source records.</span></footer>
+  </main>
+</div>
+
+<dialog id="evidenceDialog">
+  <form method="dialog" id="evidenceForm">
+    <div class="dialog-head"><div><div class="eyebrow">EVIDENCE REGISTER</div><h2>Add evidence item</h2></div><button class="icon-btn" value="cancel">✕</button></div>
+    <label>Evidence name<input id="evName" required placeholder="e.g. Windows Security Event Log"></label>
+    <div class="form-row"><label>Evidence type<select id="evType"><option>System log</option><option>Network capture</option><option>Disk image</option><option>Memory image</option><option>File</option><option>Screenshot</option><option>Other</option></select></label><label>Priority<select id="evPriority"><option>High</option><option>Medium</option><option>Low</option></select></label></div>
+    <label>Source / collection notes<input id="evSource" placeholder="e.g. CORP-WKS-07 · forensic copy"></label>
+    <label>SHA-256 hash (optional)<input id="evHash" placeholder="Calculated for imported files"></label>
+    <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-primary" id="saveEvidence" value="default">Save evidence</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

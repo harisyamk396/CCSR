@@ -1,0 +1,273 @@
+{
+  "case": {
+    "id": "CCSR-2026-001",
+    "name": "Suspicious activity on CORP-WKS-07",
+    "status": "Under investigation"
+  },
+  "events": [
+    {
+      "time": "2026-12-28T09:12:04",
+      "severity": "high",
+      "title": "Unusual account sign-in",
+      "description": "Successful sign-in for user j.smith from an unfamiliar source address after several failed attempts.",
+      "source": "Identity provider",
+      "actor": "j.smith",
+      "src": "203.0.113.24",
+      "dst": "CORP-WKS-07",
+      "kind": "authentication"
+    },
+    {
+      "time": "2026-12-28T09:13:19",
+      "severity": "medium",
+      "title": "New session token issued",
+      "description": "A new session was recorded for the same account. Confirm device and session legitimacy.",
+      "source": "Identity provider",
+      "actor": "j.smith",
+      "src": "203.0.113.24",
+      "dst": "CORP-WKS-07",
+      "kind": "authentication"
+    },
+    {
+      "time": "2026-12-28T09:18:02",
+      "severity": "high",
+      "title": "Untrusted process execution",
+      "description": "An unsigned executable was launched from a user-writable temporary directory.",
+      "source": "Endpoint telemetry",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "powershell.exe",
+      "kind": "process"
+    },
+    {
+      "time": "2026-12-28T09:19:44",
+      "severity": "medium",
+      "title": "Script interpreter activity",
+      "description": "A scripting process spawned a child process. Review parent-child process metadata.",
+      "source": "Endpoint telemetry",
+      "actor": "SYSTEM",
+      "src": "powershell.exe",
+      "dst": "cmd.exe",
+      "kind": "process"
+    },
+    {
+      "time": "2026-12-28T09:21:11",
+      "severity": "low",
+      "title": "DNS lookup recorded",
+      "description": "Endpoint queried a domain not previously seen in the supplied baseline.",
+      "source": "DNS resolver",
+      "actor": "CORP-WKS-07",
+      "src": "CORP-WKS-07",
+      "dst": "198.51.100.18",
+      "kind": "network"
+    },
+    {
+      "time": "2026-12-28T09:24:05",
+      "severity": "medium",
+      "title": "System discovery commands observed",
+      "description": "Commands queried host and network configuration. This can also occur during administration.",
+      "source": "Endpoint telemetry",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "system-information",
+      "kind": "discovery"
+    },
+    {
+      "time": "2026-12-28T09:25:30",
+      "severity": "medium",
+      "title": "Directory enumeration activity",
+      "description": "Multiple directory listings were recorded in a short interval.",
+      "source": "Endpoint telemetry",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "user-directories",
+      "kind": "discovery"
+    },
+    {
+      "time": "2026-12-28T09:27:17",
+      "severity": "high",
+      "title": "Sensitive directory access",
+      "description": "Access to a directory containing business documents was logged.",
+      "source": "File audit",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "Finance-Shared",
+      "kind": "file"
+    },
+    {
+      "time": "2026-12-28T09:29:42",
+      "severity": "medium",
+      "title": "Large archive created",
+      "description": "A compressed archive appeared in a temporary staging directory.",
+      "source": "File audit",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "staging.zip",
+      "kind": "file"
+    },
+    {
+      "time": "2026-12-28T09:31:08",
+      "severity": "high",
+      "title": "Outbound transfer volume increased",
+      "description": "Outbound traffic volume exceeded the supplied normal baseline. Destination and content require validation.",
+      "source": "Network monitoring",
+      "actor": "CORP-WKS-07",
+      "src": "CORP-WKS-07",
+      "dst": "198.51.100.18",
+      "kind": "network"
+    },
+    {
+      "time": "2026-12-28T09:33:50",
+      "severity": "medium",
+      "title": "Access to shared resource",
+      "description": "The endpoint accessed a shared resource outside its usual activity window.",
+      "source": "File audit",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "\\\\fileserver\\shared",
+      "kind": "file"
+    },
+    {
+      "time": "2026-12-28T09:36:12",
+      "severity": "low",
+      "title": "Repeated authentication check",
+      "description": "Additional authentication events occurred for the same principal.",
+      "source": "Identity provider",
+      "actor": "j.smith",
+      "src": "CORP-WKS-07",
+      "dst": "identity-service",
+      "kind": "authentication"
+    },
+    {
+      "time": "2026-12-28T09:39:25",
+      "severity": "medium",
+      "title": "Endpoint protection alert",
+      "description": "Endpoint protection flagged an unusual behavior chain for analyst review.",
+      "source": "Endpoint protection",
+      "actor": "EDR",
+      "src": "CORP-WKS-07",
+      "dst": "security-console",
+      "kind": "alert"
+    },
+    {
+      "time": "2026-12-28T09:42:00",
+      "severity": "high",
+      "title": "Potential data staging sequence",
+      "description": "Archive creation and elevated outbound volume occurred close together. Correlation is suggestive, not conclusive.",
+      "source": "Correlation engine",
+      "actor": "CCSR",
+      "src": "staging.zip",
+      "dst": "198.51.100.18",
+      "kind": "correlation"
+    },
+    {
+      "time": "2026-12-28T09:46:10",
+      "severity": "low",
+      "title": "Endpoint isolated",
+      "description": "An analyst initiated network isolation as a precautionary containment measure.",
+      "source": "Incident response log",
+      "actor": "analyst01",
+      "src": "CORP-WKS-07",
+      "dst": "network-isolation",
+      "kind": "response"
+    },
+    {
+      "time": "2026-12-28T09:48:40",
+      "severity": "low",
+      "title": "Credential reset initiated",
+      "description": "Password reset and session revocation were recorded for the affected account.",
+      "source": "Identity provider",
+      "actor": "analyst01",
+      "src": "j.smith",
+      "dst": "identity-service",
+      "kind": "response"
+    },
+    {
+      "time": "2026-12-28T09:52:15",
+      "severity": "low",
+      "title": "Forensic collection started",
+      "description": "A forensic collection task was opened for endpoint artefacts.",
+      "source": "Forensic workstation",
+      "actor": "analyst01",
+      "src": "CORP-WKS-07",
+      "dst": "evidence-vault",
+      "kind": "collection"
+    },
+    {
+      "time": "2026-12-28T10:03:00",
+      "severity": "low",
+      "title": "Investigation case created",
+      "description": "Incident records were grouped under case CCSR-2026-001.",
+      "source": "Case management",
+      "actor": "analyst01",
+      "src": "CCSR-2026-001",
+      "dst": "case-vault",
+      "kind": "case"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "name": "Identity provider sign-in log",
+      "type": "System log",
+      "source": "Identity provider export",
+      "hash": "Demo hash not verified",
+      "priority": "High"
+    },
+    {
+      "id": "EV-002",
+      "name": "Endpoint process telemetry",
+      "type": "System log",
+      "source": "CORP-WKS-07 \u00b7 EDR export",
+      "hash": "Demo hash not verified",
+      "priority": "High"
+    },
+    {
+      "id": "EV-003",
+      "name": "DNS query records",
+      "type": "Network capture",
+      "source": "DNS resolver export",
+      "hash": "Demo hash not verified",
+      "priority": "Medium"
+    },
+    {
+      "id": "EV-004",
+      "name": "File access audit",
+      "type": "System log",
+      "source": "File server audit export",
+      "hash": "Demo hash not verified",
+      "priority": "High"
+    },
+    {
+      "id": "EV-005",
+      "name": "Outbound traffic summary",
+      "type": "Network capture",
+      "source": "Network monitoring export",
+      "hash": "Demo hash not verified",
+      "priority": "High"
+    },
+    {
+      "id": "EV-006",
+      "name": "Endpoint protection alert",
+      "type": "System log",
+      "source": "EDR console export",
+      "hash": "Demo hash not verified",
+      "priority": "Medium"
+    },
+    {
+      "id": "EV-007",
+      "name": "Incident response notes",
+      "type": "Other",
+      "source": "SOC analyst notes",
+      "hash": "Demo hash not verified",
+      "priority": "Medium"
+    },
+    {
+      "id": "EV-008",
+      "name": "Host inventory",
+      "type": "Other",
+      "source": "Asset management",
+      "hash": "Demo hash not verified",
+      "priority": "Low"
+    }
+  ]
+}
